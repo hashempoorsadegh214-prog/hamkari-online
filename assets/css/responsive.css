@@ -1,0 +1,354 @@
+/* =========================================
+   Hamkari Online - Responsive Styles
+   File: assets/css/responsive.css
+   ========================================= */
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1100px) {
+
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .media-panel {
+        min-height: 380px;
+    }
+
+    .workspace-side {
+        width: 100%;
+    }
+
+    .participant-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .room-toolbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .room-toolbar-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- Small Tablet ---------- */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: min(100% - 28px, 100%);
+    }
+
+    .app-header {
+        padding: 12px 0;
+    }
+
+    .header-content {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .welcome-section {
+        padding: 32px 0;
+    }
+
+    .welcome-section h1 {
+        font-size: 1.7rem;
+    }
+
+    .entry-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .entry-card {
+        padding: 22px;
+    }
+
+    .room-header {
+        padding: 12px 0;
+    }
+
+    .room-toolbar {
+        align-items: flex-start;
+    }
+
+    .room-toolbar-info {
+        width: 100%;
+    }
+
+    .room-toolbar-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .workspace-grid {
+        gap: 14px;
+    }
+
+    .media-panel {
+        min-height: 320px;
+        padding: 14px;
+    }
+
+    .participant-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .participant-tile {
+        min-height: 140px;
+    }
+
+    .media-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .workspace-tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: thin;
+    }
+
+    .workspace-tab {
+        flex: 0 0 auto;
+    }
+
+    .whiteboard-container {
+        min-height: 350px;
+    }
+
+    .chat-messages {
+        min-height: 250px;
+        max-height: 45vh;
+    }
+
+    .room-footer {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        width: calc(100% - 20px);
+    }
+
+    .app-header {
+        padding: 10px 0;
+    }
+
+    .header-content {
+        align-items: center;
+    }
+
+    .brand {
+        font-size: 1rem;
+    }
+
+    .brand-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .welcome-section {
+        padding: 24px 0;
+    }
+
+    .welcome-section h1 {
+        font-size: 1.4rem;
+        line-height: 1.8;
+    }
+
+    .welcome-section p {
+        font-size: 0.9rem;
+        line-height: 1.9;
+    }
+
+    .entry-card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .entry-card h2 {
+        font-size: 1.1rem;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    .button {
+        min-height: 42px;
+    }
+
+    .room-toolbar {
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .room-toolbar-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .room-toolbar-actions .button {
+        width: 100%;
+        padding: 8px 6px;
+        font-size: 0.78rem;
+    }
+
+    .room-title {
+        font-size: 1rem;
+    }
+
+    .room-code {
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+    }
+
+    .media-panel {
+        min-height: 280px;
+        padding: 10px;
+    }
+
+    .participant-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .participant-tile {
+        min-height: 115px;
+        border-radius: 10px;
+    }
+
+    .participant-name {
+        font-size: 0.75rem;
+    }
+
+    .media-controls {
+        gap: 8px;
+    }
+
+    .media-control-button {
+        min-width: 42px;
+        min-height: 42px;
+        padding: 8px;
+    }
+
+    .workspace-tabs {
+        gap: 5px;
+        padding: 7px;
+    }
+
+    .workspace-tab {
+        padding: 9px 12px;
+        font-size: 0.8rem;
+    }
+
+    .workspace-panel {
+        padding: 12px;
+    }
+
+    .whiteboard-container {
+        min-height: 280px;
+    }
+
+    .chat-messages {
+        min-height: 220px;
+        max-height: 40vh;
+    }
+
+    .chat-form {
+        gap: 6px;
+    }
+
+    .chat-form input {
+        min-width: 0;
+    }
+
+    .file-item {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .research-panel {
+        padding: 12px;
+    }
+
+    .room-footer {
+        font-size: 0.75rem;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* ---------- Landscape Mobile ---------- */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .media-panel {
+        min-height: 250px;
+    }
+
+    .participant-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .chat-messages {
+        max-height: 35vh;
+    }
+}
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ---------- Small Screen Safety ---------- */
+
+@media (max-width: 360px) {
+
+    .participant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .room-toolbar-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h1 {
+        font-size: 1.25rem;
+    }
+
+    .entry-card {
+        padding: 14px;
+    }
+}
