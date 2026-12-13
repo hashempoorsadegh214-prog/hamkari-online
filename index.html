@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="اتاق همکاری آنلاین؛ محیطی برای گفت‌وگو، تماس تصویری و همکاری پژوهشی گروهی">
+  <title>اتاق همکاری آنلاین</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/main.css">
+  <link rel="stylesheet" href="./assets/css/room.css">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <header class="app-header">
+      <a class="brand" href="./">
+        <span class="brand-mark">هـ</span>
+        <span class="brand-copy">
+          <strong>اتاق همکاری آنلاین</strong>
+          <small>گفت‌وگو، هم‌اندیشی و همکاری پژوهشی</small>
+        </span>
+      </a>
+
+      <div class="header-status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="connection-status">آماده به کار</span>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+      <!-- صفحه آغازین -->
+      <section id="welcome-view" class="welcome-view">
+
+        <div class="welcome-intro">
+          <span class="eyebrow">همکاری از هر نقطه</span>
+
+          <h1>یک فضای مشترک برای کارهای گروهی</h1>
+
+          <p>
+            اتاق بسازید، همکاران خود را دعوت کنید و در یک محیط مشترک
+            گفت‌وگو، ارائه و بررسی اسناد و داده‌های پژوهشی را انجام دهید.
+          </p>
+        </div>
+
+        <div class="entry-grid">
+
+          <!-- ایجاد اتاق -->
+          <section class="entry-card">
+            <div class="card-icon">＋</div>
+
+            <h2>ایجاد اتاق جدید</h2>
+
+            <p>
+              یک اتاق تازه بسازید و لینک دعوت را با اعضای گروه به اشتراک بگذارید.
+            </p>
+
+            <form id="create-room-form">
+
+              <label for="host-name">نام شما</label>
+
+              <input
+                id="host-name"
+                name="hostName"
+                type="text"
+                maxlength="60"
+                autocomplete="name"
+                placeholder="نام خود را وارد کنید"
+                required
+              >
+
+              <label for="new-room-title">عنوان اتاق</label>
+
+              <input
+                id="new-room-title"
+                name="roomTitle"
+                type="text"
+                maxlength="100"
+                placeholder="مثلاً جلسه بررسی مقاله"
+                required
+              >
+
+              <button class="button button-primary" type="submit">
+                ایجاد اتاق
+              </button>
+
+            </form>
+          </section>
+
+          <!-- ورود به اتاق -->
+          <section class="entry-card">
+            <div class="card-icon">↗</div>
+
+            <h2>ورود به اتاق</h2>
+
+            <p>
+              اگر لینک دعوت اتاق را دارید، اطلاعات ورود را وارد کنید.
+            </p>
+
+            <form id="join-room-form">
+
+              <label for="guest-name">نام شما</label>
+
+              <input
+                id="guest-name"
+                name="guestName"
+                type="text"
+                maxlength="60"
+                autocomplete="name"
+                placeholder="نام خود را وارد کنید"
+                required
+              >
+
+              <label for="room-code">شناسه یا کد اتاق</label>
+
+              <input
+                id="room-code"
+                name="roomCode"
+                type="text"
+                placeholder="کد اتاق"
+                required
+              >
+
+              <label for="room-password">رمز اتاق</label>
+
+              <input
+                id="room-password"
+                name="roomPassword"
+                type="password"
+                autocomplete="off"
+                placeholder="رمز دریافتی از مدیر اتاق"
+              >
+
+              <button class="button button-secondary" type="submit">
+                ورود به اتاق
+              </button>
+
+            </form>
+          </section>
+
+        </div>
+
+        <p class="prototype-note">
+          نسخه اولیه در حال راه‌اندازی است؛ قابلیت‌های ارتباطی پس از اتصال
+          سرویس‌های امن جلسه فعال خواهند شد.
+        </p>
+
+      </section>
+
+      <!-- فضای جلسه -->
+      <section id="room-view" class="room-view" hidden>
+
+        <div class="room-toolbar">
+
+          <div class="room-heading">
+            <span class="eyebrow">فضای همکاری</span>
+
+            <h1 id="active-room-title">اتاق همکاری</h1>
+
+            <span id="active-room-code" class="room-code"></span>
+          </div>
+
+          <div class="room-actions">
+
+            <button
+              id="copy-invite-button"
+              class="button button-quiet"
+              type="button"
+            >
+              کپی لینک دعوت
+            </button>
+
+            <button
+              id="leave-room-button"
+              class="button button-danger"
+              type="button"
+            >
+              خروج از اتاق
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="workspace-grid">
+
+          <!-- بخش تماس تصویری -->
+          <section class="workspace-panel media-panel">
+
+            <div class="panel-heading">
+              <h2>جلسه صوتی و تصویری</h2>
+              <span id="media-status" class="panel-badge">
+                در انتظار اتصال
+              </span>
+            </div>
+
+            <div id="participant-grid" class="participant-grid">
+
+              <div class="media-placeholder">
+                <span class="placeholder-icon">◉</span>
+
+                <p>
+                  پس از اتصال سرویس تماس، تصویر اعضا در این قسمت نمایش داده می‌شود.
+                </p>
+              </div>
+
+            </div>
+
+            <div class="media-controls">
+
+              <button
+                id="microphone-button"
+                class="button button-quiet"
+                type="button"
+                disabled
+              >
+                میکروفون
+              </button>
+
+              <button
+                id="camera-button"
+                class="button button-quiet"
+                type="button"
+                disabled
+              >
+                دوربین
+              </button>
+
+              <button
+                id="screen-share-button"
+                class="button button-quiet"
+                type="button"
+                disabled
+              >
+                اشتراک صفحه
+              </button>
+
+            </div>
+
+          </section>
+
+          <!-- بخش ابزارهای همکاری -->
+          <section class="workspace-panel collaboration-panel">
+
+            <div class="panel-heading">
+              <h2>محیط همکاری</h2>
+            </div>
+
+            <nav class="workspace-tabs" aria-label="ابزارهای همکاری">
+
+              <button
+                class="workspace-tab is-active"
+                type="button"
+                data-panel="whiteboard-panel"
+              >
+                تخته سفید
+              </button>
+
+              <button
+                class="workspace-tab"
+                type="button"
+                data-panel="chat-panel"
+              >
+                گفت‌وگو
+              </button>
+
+              <button
+                class="workspace-tab"
+                type="button"
+                data-panel="files-panel"
+              >
+                فایل‌ها
+              </button>
+
+              <button
+                class="workspace-tab"
+                type="button"
+                data-panel="research-panel"
+              >
+                پژوهش
+              </button>
+
+            </nav>
+
+            <!-- تخته سفید -->
+            <section id="whiteboard-panel" class="tab-panel is-active">
+
+              <div id="whiteboard" class="whiteboard-placeholder">
+                فضای تخته سفید مشترک در این قسمت قرار می‌گیرد.
+              </div>
+
+              <div class="tool-row">
+
+                <button class="button button-quiet" type="button" disabled>
+                  قلم
+                </button>
+
+                <button class="button button-quiet" type="button" disabled>
+                  پاک‌کن
+                </button>
+
+                <button class="button button-quiet" type="button" disabled>
+                  پاک‌کردن تخته
+                </button>
+
+              </div>
+
+            </section>
+
+            <!-- گفت‌وگو -->
+            <section id="chat-panel" class="tab-panel" hidden>
+
+              <div id="chat-messages" class="chat-messages">
+                پیام‌های جلسه در این قسمت نمایش داده می‌شوند.
+              </div>
+
+              <form id="chat-form" class="chat-form">
+
+                <label class="visually-hidden" for="chat-input">
+                  متن پیام
+                </label>
+
+                <input
+                  id="chat-input"
+                  type="text"
+                  maxlength="2000"
+                  placeholder="پیام خود را بنویسید..."
+                  disabled
+                >
+
+                <button
+                  class="button button-primary"
+                  type="submit"
+                  disabled
+                >
+                  ارسال
+                </button>
+
+              </form>
+
+            </section>
+
+            <!-- فایل‌ها -->
+            <section id="files-panel" class="tab-panel" hidden>
+
+              <div id="shared-files" class="empty-state">
+                فایل‌های مشترک جلسه در این قسمت قرار می‌گیرند.
+              </div>
+
+              <label class="button button-quiet disabled-control">
+                انتخاب فایل
+
+                <input
+                  id="file-input"
+                  type="file"
+                  multiple
+                  disabled
+                  hidden
+                >
+              </label>
+
+            </section>
+
+            <!-- میز پژوهش -->
+            <section id="research-panel" class="tab-panel" hidden>
+
+              <div class="empty-state">
+
+                <h3>میز پژوهش</h3>
+
+                <p>
+                  نمایش و بررسی مقاله‌ها، PDF، تصاویر، نقشه‌های GIS
+                  و داده‌های پژوهشی در این بخش توسعه داده می‌شود.
+                </p>
+
+              </div>
+
+            </section>
+
+          </section>
+
+        </div>
+
+        <footer class="room-footer">
+          <span id="participant-count">اعضای حاضر: ۱</span>
+          <span>اتاق همکاری آنلاین</span>
+        </footer>
+
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <span>اتاق همکاری آنلاین</span>
+      <span>محیطی برای همکاری علمی و گروهی</span>
+    </footer>
+
+  </div>
+
+  <div
+    id="app-notice"
+    class="app-notice"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
+
+  <script type="module" src="./assets/js/app.js"></script>
+
+</body>
+</html>
